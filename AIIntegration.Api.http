@@ -1,0 +1,114 @@
+@AIIntegration.Api_HostAddress = http://localhost:5241
+
+### Health Check
+GET {{AIIntegration.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+### Single-turn Text Generation
+POST {{AIIntegration.Api_HostAddress}}/api/ai/generate
+Content-Type: application/json
+
+{
+  "prompt": "Explain dependency injection in ASP.NET Core in 3 bullet points.",
+  "systemInstruction": "You are a senior .NET architect.",
+  "temperature": 0.5
+}
+
+###
+
+### Multi-turn Chat
+POST {{AIIntegration.Api_HostAddress}}/api/ai/chat
+Content-Type: application/json
+
+{
+  "systemInstruction": "You are a helpful .NET tutor.",
+  "messages": [
+    { "role": "user", "content": "What is Minimal API vs Controllers in .NET?" },
+    { "role": "assistant", "content": "Minimal APIs use concise route handlers, while Controllers group endpoints into classes." },
+    { "role": "user", "content": "Which one should I pick for a large enterprise API?" }
+  ]
+}
+
+###
+
+### Streaming Chat (SSE)
+POST {{AIIntegration.Api_HostAddress}}/api/ai/chat/stream
+Content-Type: application/json
+
+{
+  "messages": [
+    { "role": "user", "content": "Write a short haiku about C# and AI." }
+  ]
+}
+
+###
+
+### Structured JSON Analysis
+POST {{AIIntegration.Api_HostAddress}}/api/ai/analyze
+Content-Type: application/json
+
+{
+  "text": "ASP.NET Core 10 introduces improved OpenAPI tooling, faster runtime performance, and seamless integration with Microsoft.Extensions.AI and Google Gemini."
+}
+
+###
+
+### Gemini Interactions API (Stateful Turn)
+POST {{AIIntegration.Api_HostAddress}}/api/ai/interact
+Content-Type: application/json
+
+{
+  "input": "Summarize what the Gemini Interactions API is in 2 sentences.",
+  "systemInstruction": "You are a concise .NET AI assistant.",
+  "store": true
+}
+
+###
+
+### Gemini Interactions API (Follow-up using previousInteractionId)
+POST {{AIIntegration.Api_HostAddress}}/api/ai/interact
+Content-Type: application/json
+
+{
+  "previousInteractionId": "REPLACE_WITH_INTERACTION_ID",
+  "input": "Give me a one-line C# tip related to that."
+}
+
+###
+
+### Generate Image (JSON with base64 using gemini-nano-banana-2.1)
+POST {{AIIntegration.Api_HostAddress}}/api/ai/image
+Content-Type: application/json
+
+{
+  "prompt": "A minimalist isometric 3D illustration of a glowing .NET server cube floating in space, clean studio lighting.",
+  "aspectRatio": "1:1",
+  "imageSize": "1K"
+}
+
+###
+
+### Generate Image (Raw image file response)
+POST {{AIIntegration.Api_HostAddress}}/api/ai/image/file
+Content-Type: application/json
+
+{
+  "prompt": "A cozy futuristic developer workspace with dual monitors and warm desk lamp light.",
+  "aspectRatio": "16:9",
+  "imageSize": "1K"
+}
+
+###
+
+### Scan Visible Objects from Base64 / Camera Frame
+POST {{AIIntegration.Api_HostAddress}}/api/ai/vision/scan-base64
+Content-Type: application/json
+
+{
+  "imageBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+  "prompt": "Identify all visible objects in this camera frame."
+}
+
+###
